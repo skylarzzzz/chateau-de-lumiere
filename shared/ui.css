@@ -1,0 +1,109 @@
+/* ───────── Midnight-Miniature 风格 UI ───────── */
+:root {
+  --glass: rgba(18, 16, 30, 0.58);
+  --glass-b: rgba(255, 255, 255, 0.10);
+  --ink: #f4eef6;
+  --ink-dim: rgba(244, 238, 246, 0.72);
+  --accent: #f3c6d6;
+  --accent-ink: #2a1d2c;
+  --hero-1: #fbf7f2;
+  --hero-2: #f2b9cf;
+  --serif: 'Cormorant Garamond', 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --sans: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #07060c; color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+.mm-root { position: fixed; inset: 0; user-select: none; -webkit-user-select: none; }
+.mm-stage, .mm-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+.mm-root button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; padding: 0; }
+.mm-root svg { width: 15px; height: 15px; flex: none; }
+
+/* 加载 */
+.mm-loader { position: absolute; inset: 0; z-index: 50; display: grid; place-items: center; background: radial-gradient(ellipse at 50% 40%, #1a1428 0%, #07060c 70%); transition: opacity 1.2s ease 0.2s; }
+.mm-root.ready .mm-loader { opacity: 0; pointer-events: none; }
+.mm-loader-in { text-align: center; }
+.mm-loader-icon svg { width: 40px; height: 40px; color: var(--accent); animation: mm-float 3s ease-in-out infinite; }
+.mm-loader-title { font-family: var(--serif); font-size: 34px; margin: 14px 0 22px; color: var(--hero-1); }
+.mm-loader-title em { color: var(--hero-2); }
+.mm-loader-bar { width: 220px; height: 2px; background: rgba(255,255,255,0.12); border-radius: 2px; overflow: hidden; margin: 0 auto; }
+.mm-loader-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--hero-2), #fff); transition: width .4s ease; }
+.mm-loader-txt { font-size: 12px; letter-spacing: .2em; color: var(--ink-dim); margin-top: 14px; }
+@keyframes mm-float { 50% { transform: translateY(-6px) rotate(-4deg); } }
+
+/* 品牌 */
+.mm-brand { position: absolute; left: 3.6vw; top: 22px; display: flex; align-items: center; gap: 12px; font-family: var(--serif); font-size: 22px; font-weight: 500; letter-spacing: .01em; color: var(--ink); transition: color .8s; z-index: 5; }
+.mm-brand svg { width: 28px; height: 28px; color: currentColor; opacity: .9; }
+
+/* 顶部工具 */
+.mm-top { position: absolute; right: 3vw; top: 14px; display: flex; gap: 10px; align-items: center; z-index: 5; }
+.mm-seg { display: flex; gap: 2px; padding: 4px; border-radius: 999px; background: var(--glass); border: 1px solid var(--glass-b); backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3); }
+.mm-seg button { display: flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 999px; font-size: 12.5px; color: var(--ink-dim); transition: background .35s, color .35s; }
+.mm-seg button:hover { color: var(--ink); background: rgba(255,255,255,.06); }
+.mm-seg button.on { background: var(--accent); color: var(--accent-ink); }
+.mm-root[data-preset="day"] .mm-seg button.on { background: #f6e2a4; }
+.mm-root[data-preset="sunset"] .mm-seg button.on { background: #f8cfae; }
+.mm-root[data-preset="gala"] .mm-seg button.on { background: #f1d48c; }
+.mm-circ { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--glass); border: 1px solid var(--glass-b) !important; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: var(--ink) !important; transition: background .3s, transform .2s; }
+.mm-circ:hover { background: rgba(40, 34, 60, .75); transform: translateY(-1px); }
+.mm-circ.on { color: var(--accent) !important; }
+.mm-circ.sm { width: 30px; height: 30px; }
+.mm-circ.sm svg { width: 14px; height: 14px; }
+
+/* 主标题 */
+.mm-hero { position: absolute; left: 5.4vw; top: 23vh; pointer-events: none; transition: opacity 1s ease, transform 1s ease; z-index: 4; }
+.mm-root.hero-off .mm-hero { opacity: 0; transform: translateY(-14px); }
+.mm-eyebrow { display: flex; align-items: center; gap: 14px; font-size: 11px; font-weight: 600; letter-spacing: .26em; color: var(--ink-dim); margin-bottom: 14px; transition: color .8s; }
+.mm-eyebrow i { width: 26px; height: 1px; background: currentColor; display: block; opacity: .7; }
+.mm-hero h1 { margin: 0; font-family: var(--serif); font-weight: 400; line-height: .98; font-size: clamp(44px, 6.4vw, 92px); letter-spacing: -.01em; }
+.mm-hero h1 span { display: block; color: var(--hero-1); transition: color .8s; }
+.mm-hero h1 em { display: block; font-style: italic; color: var(--hero-2); transition: color .8s; }
+.mm-sub { max-width: 340px; font-size: 13px; line-height: 1.8; color: var(--ink-dim); margin-top: 18px; letter-spacing: .04em; }
+
+/* 浅色天空时文字变深 */
+.mm-root.ui-light .mm-brand { color: #2a2c45; }
+.mm-root.ui-light .mm-hero h1 span { color: #20223a; }
+.mm-root.ui-light .mm-hero h1 em { color: #4a3550; }
+.mm-root.ui-light .mm-eyebrow, .mm-root.ui-light .mm-sub { color: rgba(32, 34, 58, .75); }
+
+/* 镜头导览 */
+.mm-spots { position: absolute; left: 3vw; bottom: 22px; display: flex; gap: 2px; padding: 4px; border-radius: 999px; background: var(--glass); border: 1px solid var(--glass-b); backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3); z-index: 5; max-width: calc(100vw - 6vw); overflow-x: auto; scrollbar-width: none; }
+.mm-spots::-webkit-scrollbar { display: none; }
+.mm-spots button { display: flex; align-items: center; gap: 7px; padding: 9px 15px; border-radius: 999px; font-size: 12.5px; color: var(--ink-dim); white-space: nowrap; transition: background .35s, color .35s; }
+.mm-spots button:hover { color: var(--ink); background: rgba(255,255,255,.06); }
+.mm-spots button.on { background: var(--accent); color: var(--accent-ink); }
+
+/* 提示 */
+.mm-hint { position: absolute; right: 3vw; bottom: 22px; display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--ink-dim); z-index: 5; text-shadow: 0 1px 6px rgba(0,0,0,.4); }
+.mm-hint b { opacity: .6; font-weight: 400; }
+.mm-hint .mm-circ { margin-left: 8px; }
+.mm-root.ui-light .mm-hint { color: rgba(255,255,255,.92); }
+
+/* 帮助 */
+.mm-help { position: absolute; inset: 0; z-index: 30; display: grid; place-items: center; background: rgba(6,5,12,.45); opacity: 0; pointer-events: none; transition: opacity .4s; }
+.mm-root.help-on .mm-help { opacity: 1; pointer-events: auto; }
+.mm-help-card { position: relative; width: min(420px, 88vw); padding: 30px 30px 24px; border-radius: 22px; background: rgba(22, 19, 36, .9); border: 1px solid var(--glass-b); backdrop-filter: blur(18px); transform: translateY(10px); transition: transform .4s; }
+.mm-root.help-on .mm-help-card { transform: none; }
+.mm-help-card h3 { margin: 0 0 14px; font-family: var(--serif); font-weight: 500; font-size: 28px; color: var(--hero-1); }
+.mm-help-card ul { margin: 0; padding-left: 18px; line-height: 2; font-size: 13.5px; color: var(--ink-dim); }
+.mm-help-card b { color: var(--accent); font-weight: 500; }
+.mm-help-x { position: absolute; right: 14px; top: 14px; }
+.mm-credit { font-size: 11.5px; color: rgba(255,255,255,.45); margin: 16px 0 0; line-height: 1.7; }
+
+/* 电影漫游：隐藏界面 + 黑场转场 */
+.mm-fade { position: absolute; inset: 0; background: #050409; opacity: 0; pointer-events: none; transition: opacity .62s ease; z-index: 30; }
+.mm-root.faded .mm-fade { opacity: 1; }
+.mm-root.touring .mm-brand, .mm-root.touring .mm-top, .mm-root.touring .mm-hero, .mm-root.touring .mm-spots,
+.mm-root.touring .mm-hint { opacity: 0 !important; pointer-events: none; transition: opacity .6s ease; }
+.mm-tourhint { position: absolute; left: 50%; bottom: 30px; transform: translateX(-50%); font-size: 12px; letter-spacing: .08em; color: rgba(255,255,255,.8); background: rgba(10,8,16,.42); padding: 7px 16px; border-radius: 999px; opacity: 0; transition: opacity .8s ease; z-index: 31; pointer-events: none; white-space: nowrap; }
+.mm-root.touring.hint-on .mm-tourhint { opacity: 1; }
+
+@media (max-width: 760px) {
+  .mm-brand { font-size: 17px; top: 16px; }
+  .mm-brand svg { width: 22px; height: 22px; }
+  .mm-top { top: 56px; right: 50%; transform: translateX(50%); }
+  .mm-seg button span { display: none; }
+  .mm-seg button { padding: 8px 10px; }
+  .mm-hero { top: 120px; }
+  .mm-spots button span { font-size: 12px; }
+  .mm-hint { display: none; }
+}

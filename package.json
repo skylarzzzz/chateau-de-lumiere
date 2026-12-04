@@ -1,0 +1,12 @@
+{
+  "name": "chateau-de-lumiere",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@fontsource/cormorant-garamond": "5.3.0",
+    "three": "0.170.0"
+  }
+}

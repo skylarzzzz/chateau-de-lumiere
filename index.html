@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Château de Lumière · 花束配色童话城堡</title>
+  <link rel="stylesheet" href="./node_modules/@fontsource/cormorant-garamond/400.css" />
+  <link rel="stylesheet" href="./node_modules/@fontsource/cormorant-garamond/400-italic.css" />
+  <link rel="stylesheet" href="./node_modules/@fontsource/cormorant-garamond/500.css" />
+  <link rel="stylesheet" href="./node_modules/@fontsource/cormorant-garamond/600.css" />
+  <link rel="stylesheet" href="./shared/ui.css" />
+  <style>
+    /* 庄园主题：花束里的腮红粉 + 铁线莲紫 */
+    :root { --accent: #f3c6d4; --accent-ink: #3a1d2c; --hero-2: #e3aee0; }
+    .mm-root.ui-light .mm-hero h1 em { color: #8a3f86; }
+  </style>
+  <script type="importmap">
+    { "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }
+  </script>
+</head>
+<body>
+  <script type="module" src="./manor/scene.js"></script>
+</body>
+</html>
