@@ -6,6 +6,12 @@
 
 [![夕阳下的光之城堡与微缩花园全景](docs/preview/overview.webp)](https://skylarzzzz.github.io/chateau-de-lumiere/)
 
+## 动态预览
+
+### 夜景 · 第一视角骑木马
+
+![坐在旋转木马上，透过灯串看夜色里的城堡和花园](docs/preview/night-carousel.gif)
+
 | 夕阳 · 屋顶远眺 | 舞会 · 城堡烟花 |
 | --- | --- |
 | ![镜头从城堡外侧上升到屋顶视角](docs/preview/roof-tour.gif) | ![烟花在夜色中的城堡上方绽放](docs/preview/gala-fireworks.gif) |
